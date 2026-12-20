@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed in · Cali Tips Poster</title>
+<style>body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;color:#1b1b1b}
+h1{font-size:28px}nav a{margin-right:16px}code{background:#f1f1f1;padding:2px 6px;border-radius:4px;word-break:break-all}footer{margin-top:48px;color:#666;font-size:14px}</style>
+</head><body>
+<nav><a href="./">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+<h1>Signed in</h1>
+<p id="msg">Copy the whole address of this page from the address bar and paste it into the Terminal window that is waiting for it.</p>
+<p><button id="copy" style="font-size:17px;padding:10px 16px">Copy this page&rsquo;s address</button> <span id="done"></span></p>
+<p>Do not paste it anywhere else. It works once and expires in a few minutes.</p>
+<script>
+var q=new URLSearchParams(location.search);
+if(q.get("error"))document.getElementById("msg").textContent="TikTok returned an error: "+q.get("error")+" "+(q.get("error_description")||"");
+else if(!q.get("code"))document.getElementById("msg").textContent="This page is where TikTok sends you back after you sign in. There is nothing to do here right now.";
+document.getElementById("copy").onclick=function(){navigator.clipboard.writeText(location.href).then(function(){document.getElementById("done").textContent="Copied."})};
+</script>
+<footer>Cali Tips Poster · run by the creator of Cali tips and tricks (@calitipsntricks on Instagram)</footer>
+</body></html>
